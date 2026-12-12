@@ -386,6 +386,16 @@ try {
   setTimeout(hideRuangDanaSplash,8000);
 })();
 </script>
-
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register(
+      '/ruangdana-android/service-worker.js'
+    ).catch(error => {
+      console.error('Service Worker gagal:', error);
+    });
+  });
+}
+</script>
 </body>
 </html>
