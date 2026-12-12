@@ -1,0 +1,24 @@
+{
+  "id": "/ruangdana-android/",
+  "name": "RuangDana",
+  "short_name": "RuangDana",
+  "description": "Atur Hari Ini, Wujudkan Impian",
+  "start_url": "/ruangdana-android/",
+  "scope": "/ruangdana-android/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F8F7F4",
+  "theme_color": "#F8F7F4",
+  "icons": [
+    {
+      "src": "/ruangdana-android/assets/ruangdana-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/ruangdana-android/assets/ruangdana-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
