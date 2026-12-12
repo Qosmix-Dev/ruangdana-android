@@ -1,8 +1,6 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <link rel="manifest" href="/ruangdana-android/manifest.webmanifest">
-<meta name="theme-color" content="#F8F7F4">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#f4f3ed">
@@ -14,7 +12,7 @@ button,input,select{font:inherit}button{cursor:pointer}.app{max-width:520px;marg
 header{display:flex;justify-content:space-between;align-items:center;margin:4px 2px 22px}.brand{display:flex;align-items:center;gap:10px}.logo{width:42px;height:42px;border-radius:15px;background:#2d4538;display:grid;place-items:center;color:var(--sage);font-size:22px}.brand h1{font-size:19px;margin:0;letter-spacing:.2px}.brand small{color:var(--muted);font-size:11px}.avatar{width:40px;height:40px;border-radius:50%;background:#2b3d33;display:grid;place-items:center;color:var(--sage)}
 .page{display:none;animation:fade .2s ease}.page.active{display:block}@keyframes fade{from{opacity:.5;transform:translateY(5px)}to{opacity:1;transform:none}}
 h2{font-size:25px;margin:0 0 5px}h3{font-size:15px;margin:0}.sub{font-size:13px;color:var(--muted);margin:0 0 18px}.section-head{display:flex;align-items:center;justify-content:space-between;margin:22px 0 12px}
-.card{background:var(--panel);border:1px solid rgba(183,210,185,.07);border-radius:var(--radius);padding:17px;margin-bottom:13px}.balance{background:linear-gradient(145deg,#2c4537,#203229);padding:20px}.eyebrow{font-size:12px;color:#c1d0c2}.balance-amount{font-size:30px;font-weight:750;letter-spacing:-.8px;margin:8px 0 3px}.muted{color:var(--muted)}.tiny{font-size:11px;color:var(--muted)}.balance-top{display:flex;justify-content:space-between;align-items:center}.icon-btn{border:0;background:#405747;color:#e4eee2;border-radius:12px;width:36px;height:36px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}.stat{border-top:1px solid #526657;padding-top:12px}.stat strong{display:block;font-size:18px;margin-top:5px}.positive{color:var(--sage)}.negative{color:var(--rose)}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mini{background:#1b2923;border-radius:17px;padding:14px}.mini .ico{font-size:19px}.mini strong{display:block;margin-top:8px;font-size:17px}.progress{height:9px;border-radius:20px;background:#405248;overflow:hidden;margin:10px 0 7px}.progress span{height:100%;display:block;background:linear-gradient(90deg,#8fb696,#c4d9bc);border-radius:20px;width:0}.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.btn{border:0;border-radius:14px;padding:12px 15px;background:var(--sage);color:#17251c;font-weight:700}.btn.secondary{background:#304539;color:#dce9dc}.btn.ghost{background:transparent;color:var(--sage);border:1px solid #536b58}.btn.full{width:100%;margin-top:10px}.transactions{display:flex;flex-direction:column}.transaction{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid var(--line)}.transaction:last-child{border:0}.tx-icon{width:42px;height:42px;border-radius:14px;background:#2a3b31;display:grid;place-items:center;font-size:18px;flex-shrink:0}.tx-info{flex:1;min-width:0}.tx-info b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tx-info small{color:var(--muted);font-size:11px}.tx-amount{font-size:13px;font-weight:700;white-space:nowrap}.pill{font-size:11px;color:#c5d9c6;background:#304638;border-radius:30px;padding:6px 9px}.budget-item{margin:15px 0}.budget-line{display:flex;justify-content:space-between;gap:10px;font-size:12px}.budget-line span:last-child{color:#d6e2d5}.budget-progress{height:7px;background:#3c4c42;border-radius:10px;margin-top:8px;overflow:hidden}.budget-progress span{display:block;height:100%;background:#a9c9ad;border-radius:10px}
+.card{background:var(--panel);border:1px solid rgba(183,210,185,.07);border-radius:var(--radius);padding:17px;margin-bottom:13px}.balance{background:linear-gradient(145deg,#2c4537,#203229);padding:20px}.eyebrow{font-size:12px;color:#c1d0c2}.balance-amount{font-size:30px;font-weight:750;letter-spacing:-.8px;margin:8px 0 3px}.muted{color:var(--muted)}.tiny{font-size:11px;color:var(--muted)}.balance-top{display:flex;justify-content:space-between;align-items:center}.icon-btn{border:0;background:#405747;color:#e4eee2;border-radius:12px;width:36px;height:36px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}.stat{border-top:1px solid #526657;padding-top:12px}.stat strong{display:block;font-size:18px;margin-top:5px}.positive{color:var(--sage)}.negative{color:var(--rose)}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mini{background:#1b2923;border-radius:17px;padding:14px}.mini .ico{font-size:19px}.mini strong{display:block;margin-top:8px;font-size:17px}.progress{height:9px;border-radius:20px;background:#405248;overflow:hidden;margin:10px 0 7px}.progress span{height:100%;display:block;background:linear-gradient(90deg,#8fb696,#c4d9bc);border-radius:20px;width:0}.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.btn{border:0;border-radius:14px;padding:12px 15px;background:var(--sage);color:#17251c;font-weight:700}.btn.secondary{background:#304539;color:#dce9dc}.btn.ghost{background:transparent;color:var(--sage);border:1px solid #536b58}.btn.full{width:100%;margin-top:10px}.transactions{display:flex;flex-direction:column}.transaction{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid var(--line)}.transaction:last-child{border:0}.tx-icon{width:42px;height:42px;border-radius:14px;background:#2a3b31;display:grid;place-items:center;font-size:18px;flex-shrink:0}.tx-info{flex:1;min-width:0}.tx-info b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tx-info small{color:var(--muted);font-size:11px}.tx-delete{border:1px solid #80504a;background:transparent;color:#e6a39a;border-radius:9px;padding:7px 9px;font-size:11px;cursor:pointer;flex-shrink:0}.tx-delete:active{background:#593b36}.tx-amount{font-size:13px;font-weight:700;white-space:nowrap}.pill{font-size:11px;color:#c5d9c6;background:#304638;border-radius:30px;padding:6px 9px}.budget-item{margin:15px 0}.budget-line{display:flex;justify-content:space-between;gap:10px;font-size:12px}.budget-line span:last-child{color:#d6e2d5}.budget-progress{height:7px;background:#3c4c42;border-radius:10px;margin-top:8px;overflow:hidden}.budget-progress span{display:block;height:100%;background:#a9c9ad;border-radius:10px}
 .budget-edit-row{border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0;background:var(--panel)}
 .budget-edit-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .budget-edit-grid .wide{grid-column:1/-1}
@@ -136,7 +134,7 @@ input,select{background:#fffefa;border:1px solid #dfe5db;color:#39483e}input:foc
   <button class="btn google-btn full" id="googleSignIn"><span class="google-mark">G</span> Masuk dengan Google</button>
   <button class="btn secondary full" id="googleSignOut" style="display:none">Keluar dari akun</button></div>
  <div class="card"><h3>Tentang penyimpanan data</h3><p class="hint" style="margin-top:9px">Sebelum masuk, data tersimpan di browser perangkat ini. Setelah login Google dan Firebase disiapkan, data akan disinkronkan ke cloud dan dapat dibuka dari perangkat lain.</p><p class="hint">Pastikan aturan keamanan Firestore membatasi akses data hanya untuk pemilik akun.</p></div>
- <div class="card"><h3>Sinkronisasi cloud</h3><p class="hint" style="margin-top:9px">Setelah masuk dengan Google, data RuangDana akan disimpan ke Cloud Firestore. Gunakan akun Google yang sama untuk membuka data di perangkat lain. Pastikan perangkat terhubung ke internet saat sinkronisasi.</p></div>
+ <div class="card"><h3>Pengaturan awal Google</h3><p class="hint" style="margin-top:9px">Login Google memerlukan konfigurasi Firebase milikmu. Isi bagian <b>firebaseConfig</b> di dalam file, aktifkan Google pada Authentication, lalu buat database Firestore.</p></div>
 </section>
 
 </main>
@@ -201,23 +199,6 @@ input,select{background:#fffefa;border:1px solid #dfe5db;color:#39483e}input:foc
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
 <script>
-// Konfigurasi aplikasi Web RuangDana dari Firebase Console.
-const firebaseConfig = {
-  apiKey: "AIzaSyBEtY8P1axrmaE4OVdN8nLIK3XgWTDWyHs",
-  authDomain: "ruangdana-3ad3b.firebaseapp.com",
-  projectId: "ruangdana-3ad3b",
-  storageBucket: "ruangdana-3ad3b.firebasestorage.app",
-  messagingSenderId: "293382041281",
-  appId: "1:293382041281:web:450bef9848788b45abae40"
-};
-
-let rdAuth = null, rdDb = null, rdUser = null, rdCloudReady = false, rdSyncTimer = null;
-let rdSyncBusy = false;
-try {
-  if (window.firebase && !firebase.apps.length) firebase.initializeApp(firebaseConfig);
-  if (window.firebase) { rdAuth = firebase.auth(); rdDb = firebase.firestore(); }
-} catch (err) { console.error('Firebase init:', err); }
-
 (() => {
  const KEY='ruangDana_v2'; // Riwayat baru dimulai kosong
  const today=new Date();
@@ -257,58 +238,11 @@ try {
  const el=id=>document.getElementById(id);
  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const fmtDate=s=>new Date(s+'T00:00:00').toLocaleDateString('id-ID',{day:'2-digit',month:'short',year:'numeric'});
- function save(){localStorage.setItem(KEY,JSON.stringify(data));render();scheduleCloudSave()}
- function setSyncStatus(label,badge='Lokal',ok=false){
-  const txt=el('syncText'),bdg=el('accountBadge'),dot=el('syncDot');
-  if(txt)txt.textContent=label;if(bdg)bdg.textContent=badge;
-  if(dot){dot.style.background=ok?'#8fb696':'#d5a56d';dot.style.display='inline-block';dot.style.width='8px';dot.style.height='8px';dot.style.borderRadius='50%'}
- }
- function paintAccount(user){
-  const name=el('accountName'),email=el('accountEmail'),avatar=el('accountAvatar');
-  if(user){if(name)name.textContent=user.displayName||'Pengguna RuangDana';if(email)email.textContent=user.email||'Akun Google terhubung';if(avatar)avatar.textContent=(user.displayName||user.email||'G').trim().charAt(0).toUpperCase();el('googleSignIn').style.display='none';el('googleSignOut').style.display='block'}
-  else{if(name)name.textContent='Belum masuk';if(email)email.textContent='Data tersimpan di perangkat ini';if(avatar)avatar.textContent='♡';el('googleSignIn').style.display='flex';el('googleSignOut').style.display='none';setSyncStatus('Belum terhubung ke Google','Lokal',false)}
- }
- function cloudDoc(){return rdDb.collection('users').doc(rdUser.uid).collection('ruangdana').doc('main')}
- function scheduleCloudSave(){
-  if(!rdUser||!rdCloudReady||!rdDb)return;
-  clearTimeout(rdSyncTimer);setSyncStatus('Menunggu sinkronisasi…','Tersambung',true);
-  rdSyncTimer=setTimeout(async()=>{
-   if(rdSyncBusy)return;rdSyncBusy=true;
-   try{await cloudDoc().set({data:JSON.parse(JSON.stringify(data)),updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});setSyncStatus('Tersimpan di cloud','Tersinkron',true)}
-   catch(err){console.error('Firestore save:',err);setSyncStatus('Gagal menyimpan: '+(err.code||err.message),'Periksa koneksi',false);toast('Gagal menyimpan ke cloud. Periksa koneksi dan Rules.')}
-   finally{rdSyncBusy=false}
-  },650);
- }
- async function loadCloudForUser(user){
-  rdCloudReady=false;rdUser=user;paintAccount(user);setSyncStatus('Mengambil data dari cloud…','Memuat',true);
-  try{
-   const snap=await cloudDoc().get();
-   if(snap.exists&&snap.data().data){
-    const cloudData=snap.data().data;
-    if(cloudData&&Array.isArray(cloudData.transactions)&&Array.isArray(cloudData.goals)&&Array.isArray(cloudData.budgets)){
-     data=cloudData;localStorage.setItem(KEY,JSON.stringify(data));render();
-    } else {throw new Error('Format data cloud tidak sesuai')}
-   } else {
-    // Dokumen pertama: pindahkan data lokal pengguna ke cloud.
-    await cloudDoc().set({data:JSON.parse(JSON.stringify(data)),updatedAt:firebase.firestore.FieldValue.serverTimestamp()});
-   }
-   rdCloudReady=true;setSyncStatus('Tersimpan di cloud','Tersinkron',true);toast('Data RuangDana berhasil terhubung ke akun Google');
-  }catch(err){console.error('Firestore load:',err);rdCloudReady=false;setSyncStatus('Belum tersinkron: '+(err.code||err.message),'Perlu diperiksa',false);toast('Login berhasil, tetapi data cloud belum dapat dibuka. Periksa Firestore Rules.')}
- }
- if(rdAuth){
-  rdAuth.onAuthStateChanged(user=>{if(user)loadCloudForUser(user);else{rdUser=null;rdCloudReady=false;paintAccount(null)}});
- }
- el('googleSignIn').addEventListener('click',async()=>{
-  if(!rdAuth){toast('Firebase belum berhasil dimuat. Periksa koneksi internet.');return}
-  try{const provider=new firebase.auth.GoogleAuthProvider();provider.setCustomParameters({prompt:'select_account'});await rdAuth.signInWithPopup(provider)}
-  catch(err){console.error('Google sign-in:',err);let msg=err.code||err.message;if(err.code==='auth/unauthorized-domain')msg='Domain aplikasi belum diizinkan di Firebase Authentication';if(err.code==='auth/popup-blocked')msg='Popup login diblokir browser';toast('Login Google gagal: '+msg)}
- });
- el('googleSignOut').addEventListener('click',async()=>{try{await rdAuth.signOut();toast('Berhasil keluar. Data lokal di perangkat ini tetap ada.')}catch(err){toast('Gagal keluar: '+(err.code||err.message))}});
- el('accountShortcut').addEventListener('click',()=>showPage('account'));
+ function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
  function toast(msg){const t=el('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
  function txIcon(type){return ({income:'↗',daily:'🛍️',deposit:'🐷',wedding:'💍',goalDeposit:'🎯',goalExpense:'↘'})[type]||'•'}
  function txLabel(type){return ({income:'Pemasukan',daily:'Sehari-hari',deposit:'Setoran goal',wedding:'Penggunaan dana goal',goalDeposit:'Setoran goal',goalExpense:'Penggunaan dana goal'})[type]}
- function txHTML(t){const plus=t.type==='income';const deposit=t.type==='deposit'||t.type==='goalDeposit';const sign=plus||deposit?'+':'−';const cls=plus||deposit?'positive':'negative';const g=data.goals.find(x=>x.id===t.goalId);return `<div class="transaction"><div class="tx-icon">${txIcon(t.type)}</div><div class="tx-info"><b>${esc(t.name)}</b><small>${esc(t.category||txLabel(t.type))}${g?' · '+esc(g.name):''} · ${fmtDate(t.date)}</small></div><div class="tx-amount ${cls}">${sign}${money(t.amount)}</div></div>`}
+ function txHTML(t){const plus=t.type==='income';const deposit=t.type==='deposit'||t.type==='goalDeposit';const sign=plus||deposit?'+':'−';const cls=plus||deposit?'positive':'negative';const g=data.goals.find(x=>x.id===t.goalId);return `<div class="transaction"><div class="tx-icon">${txIcon(t.type)}</div><div class="tx-info"><b>${esc(t.name)}</b><small>${esc(t.category||txLabel(t.type))}${g?' · '+esc(g.name):''} · ${fmtDate(t.date)}</small></div><div class="tx-amount ${cls}">${sign}${money(t.amount)}</div><button type="button" class="tx-delete" data-delete-tx="${t.id}" aria-label="Hapus transaksi ${esc(t.name)}">Hapus</button></div>`}
  function render(){
   const m=monthTx(),mIncome=sum(m,t=>t.type==='income'),mExpense=sum(m,t=>t.type==='daily'||t.type==='wedding'),daily=sum(m,t=>t.type==='daily'),wCost=sum(m,t=>t.type==='wedding');
   const weddingGoal=data.goals.find(g=>g.id==='wedding')||data.goals[0];const weddingTarget=weddingGoal?.target||0;const weddingFund=fund(weddingGoal?.id);const pct=weddingTarget>0?Math.min(100,Math.max(0,weddingFund/weddingTarget*100)):0,remaining=Math.max(0,weddingTarget-weddingFund);
@@ -329,6 +263,7 @@ try {
   el('txIncome').textContent=money(mIncome);el('txExpense').textContent=money(mExpense);renderFiltered();
  }
  function renderFiltered(){const f=el('txFilter').value;const arr=data.transactions.filter(t=>f==='all'||t.type===f).sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id);el('allTransactions').innerHTML=arr.length?arr.map(txHTML).join(''):'<div class="empty">Tidak ada transaksi untuk filter ini.</div>'}
+ document.addEventListener('click',e=>{const btn=e.target.closest('[data-delete-tx]');if(!btn)return;const id=Number(btn.dataset.deleteTx);const tx=data.transactions.find(t=>Number(t.id)===id);if(!tx)return;if(!confirm('Hapus transaksi “'+tx.name+'” sebesar '+money(tx.amount)+'? Tindakan ini tidak dapat dibatalkan.'))return;data.transactions=data.transactions.filter(t=>Number(t.id)!==id);save();toast('Transaksi berhasil dihapus')});
  function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));window.scrollTo({top:0,behavior:'smooth'})}
  document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.tab)));
  document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.go)));
@@ -386,16 +321,6 @@ try {
   setTimeout(hideRuangDanaSplash,8000);
 })();
 </script>
-<script>
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register(
-      '/ruangdana-android/service-worker.js'
-    ).catch(error => {
-      console.error('Service Worker gagal:', error);
-    });
-  });
-}
-</script>
+
 </body>
 </html>
