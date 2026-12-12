@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f4f3ed">
+<title>RuangDana - Keuangan & Tabungan Nikah</title>
+<style>
+:root{--bg:#111b18;--panel:#1c2a24;--panel2:#24372e;--line:#35483d;--text:#edf1e8;--muted:#a5b5a8;--sage:#b6d2b6;--sage2:#8fb696;--cream:#e6d4bc;--rose:#e5b8ad;--radius:22px}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#17231e,#0e1714 65%);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
+button,input,select{font:inherit}button{cursor:pointer}.app{max-width:520px;margin:auto;min-height:100vh;padding:18px 16px 100px}
+header{display:flex;justify-content:space-between;align-items:center;margin:4px 2px 22px}.brand{display:flex;align-items:center;gap:10px}.logo{width:42px;height:42px;border-radius:15px;background:#2d4538;display:grid;place-items:center;color:var(--sage);font-size:22px}.brand h1{font-size:19px;margin:0;letter-spacing:.2px}.brand small{color:var(--muted);font-size:11px}.avatar{width:40px;height:40px;border-radius:50%;background:#2b3d33;display:grid;place-items:center;color:var(--sage)}
+.page{display:none;animation:fade .2s ease}.page.active{display:block}@keyframes fade{from{opacity:.5;transform:translateY(5px)}to{opacity:1;transform:none}}
+h2{font-size:25px;margin:0 0 5px}h3{font-size:15px;margin:0}.sub{font-size:13px;color:var(--muted);margin:0 0 18px}.section-head{display:flex;align-items:center;justify-content:space-between;margin:22px 0 12px}
+.card{background:var(--panel);border:1px solid rgba(183,210,185,.07);border-radius:var(--radius);padding:17px;margin-bottom:13px}.balance{background:linear-gradient(145deg,#2c4537,#203229);padding:20px}.eyebrow{font-size:12px;color:#c1d0c2}.balance-amount{font-size:30px;font-weight:750;letter-spacing:-.8px;margin:8px 0 3px}.muted{color:var(--muted)}.tiny{font-size:11px;color:var(--muted)}.balance-top{display:flex;justify-content:space-between;align-items:center}.icon-btn{border:0;background:#405747;color:#e4eee2;border-radius:12px;width:36px;height:36px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}.stat{border-top:1px solid #526657;padding-top:12px}.stat strong{display:block;font-size:18px;margin-top:5px}.positive{color:var(--sage)}.negative{color:var(--rose)}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mini{background:#1b2923;border-radius:17px;padding:14px}.mini .ico{font-size:19px}.mini strong{display:block;margin-top:8px;font-size:17px}.progress{height:9px;border-radius:20px;background:#405248;overflow:hidden;margin:10px 0 7px}.progress span{height:100%;display:block;background:linear-gradient(90deg,#8fb696,#c4d9bc);border-radius:20px;width:0}.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.btn{border:0;border-radius:14px;padding:12px 15px;background:var(--sage);color:#17251c;font-weight:700}.btn.secondary{background:#304539;color:#dce9dc}.btn.ghost{background:transparent;color:var(--sage);border:1px solid #536b58}.btn.full{width:100%;margin-top:10px}.transactions{display:flex;flex-direction:column}.transaction{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid var(--line)}.transaction:last-child{border:0}.tx-icon{width:42px;height:42px;border-radius:14px;background:#2a3b31;display:grid;place-items:center;font-size:18px;flex-shrink:0}.tx-info{flex:1;min-width:0}.tx-info b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tx-info small{color:var(--muted);font-size:11px}.tx-amount{font-size:13px;font-weight:700;white-space:nowrap}.pill{font-size:11px;color:#c5d9c6;background:#304638;border-radius:30px;padding:6px 9px}.budget-item{margin:15px 0}.budget-line{display:flex;justify-content:space-between;gap:10px;font-size:12px}.budget-line span:last-child{color:#d6e2d5}.budget-progress{height:7px;background:#3c4c42;border-radius:10px;margin-top:8px;overflow:hidden}.budget-progress span{display:block;height:100%;background:#a9c9ad;border-radius:10px}
+.budget-edit-row{border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0;background:var(--panel)}
+.budget-edit-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.budget-edit-grid .wide{grid-column:1/-1}
+.budget-edit-row input,.budget-edit-row select{width:100%;box-sizing:border-box}
+.budget-edit-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.budget-remove{border:0;background:#f7e8e5;color:#9a5148;border-radius:10px;padding:7px 10px;font-weight:700}
+
+input,select{width:100%;background:#14201a;border:1px solid #42564a;border-radius:12px;padding:12px;color:var(--text);outline:none}input:focus,select:focus{border-color:var(--sage2)}label{display:block;font-size:12px;color:#c2d0c3;margin:12px 0 6px}.tabs{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(520px,100%);display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(20,31,25,.96);backdrop-filter:blur(14px);border-top:1px solid #34453a;z-index:5}.tab{border:0;background:transparent;color:#91a398;border-radius:14px;padding:8px 2px;font-size:10px}.tab span{display:block;font-size:19px;margin-bottom:3px}.tab.active{color:#d4e7d3;background:#2a4033}
+.modal-backdrop{display:none;position:fixed;inset:0;background:#0009;z-index:10;align-items:flex-end;justify-content:center}.modal-backdrop.show{display:flex}.modal{width:min(520px,100%);background:#1c2a24;border:1px solid #46594c;border-radius:25px 25px 0 0;padding:22px 18px calc(22px + env(safe-area-inset-bottom));max-height:90vh;overflow:auto}.modal h3{font-size:19px}.modal-actions{display:flex;gap:9px;margin-top:18px}.modal-actions button{flex:1}.empty{text-align:center;color:var(--muted);font-size:13px;padding:22px 5px}.goal-edit{display:flex;gap:8px}.goal-edit input{flex:1}.hint{font-size:11px;color:var(--muted);line-height:1.5}.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#d6e7d4;color:#17251c;padding:10px 16px;border-radius:30px;font-size:12px;font-weight:700;display:none;z-index:20}.toast.show{display:block}
+@media(min-width:600px){body{padding:20px 0}.app{border:1px solid #2a3a30;border-radius:28px;min-height:calc(100vh - 40px)}.tabs{bottom:20px;border-radius:0 0 28px 28px}}
+
+/* Tema lembut: krem, sage, hijau pucat */
+:root{--bg:#f4f3ed;--panel:#fffdf8;--panel2:#f0f3ec;--line:#e6e7df;--text:#39483e;--muted:#849087;--sage:#dce9d8;--sage2:#9eb99f;--cream:#f1e8d8;--rose:#c98f87;--radius:22px}
+body{background:linear-gradient(160deg,#f8f6f0,#edf2eb 72%);color:var(--text)}
+.logo{background:#e5eee1;color:#6f8b72}.avatar{background:#e9f0e6;color:#66836a;border:1px solid #dce7d9}
+.card{background:var(--panel);border:1px solid #e9e9e1;box-shadow:0 5px 18px rgba(74,91,75,.045)}
+.balance{background:linear-gradient(145deg,#e5efe1,#d9e8d6);color:#394d3d}.balance .eyebrow,.balance .tiny{color:#687c6b}
+.icon-btn{background:#d6e4d3;color:#4d684f}.mini{background:#f2f5ee}
+.progress{background:#e5ebdf}.progress span{background:linear-gradient(90deg,#a4c1a2,#c9ddc2)}
+.btn{background:#a8c2a5;color:#2f4633}.btn.secondary{background:#e8efe4;color:#58725b}.btn.ghost{background:transparent;color:#66856a;border-color:#ceddca}
+.tx-icon{background:#eef3e9}.pill{color:#627d65;background:#edf3e9}.budget-progress{background:#e8ece4}.budget-progress span{background:#abc5a7}
+input,select{background:#fffefa;border:1px solid #dfe5db;color:#39483e}input:focus,select:focus{border-color:#9eb99f}label{color:#68796c}
+.tabs{background:rgba(255,253,248,.97);border-top:1px solid #e5e8df}.tab{color:#929d92}.tab.active{color:#55775b;background:#edf3e9}
+.modal{background:#fffdf8;border-color:#e5e9e0;color:#39483e}.empty{color:#929d92}.toast{background:#dcebd8;color:#34483a}
+@media(min-width:600px){.app{border-color:#e4e8df}.tabs{border-color:#e4e8df}}
+.account-card{display:flex;align-items:center;gap:13px}.account-avatar{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:#e8f0e5;color:#648368;font-size:25px;flex-shrink:0}
+.account-email{font-size:12px;color:var(--muted);overflow-wrap:anywhere}.google-btn{display:flex;align-items:center;justify-content:center;gap:10px;background:#fff;border:1px solid #dfe4d9;color:#3e4a41}
+.google-mark{font-weight:800;font-size:18px;color:#4285f4}.sync-status{display:flex;align-items:center;gap:8px;font-size:12px;color:#758478}
+.sync-dot{width:8px;height:8px;border-radius:50%;background:#b7c2b6;flex-shrink:0}.sync-dot.online{background:#76a77b}
+
+
+/* ===== SPLASH SCREEN RUANGDANA x QOSMIX ===== */
+#rdSplash{position:fixed;inset:0;z-index:999999;background:#f1f3e9;color:#315642;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 20px;opacity:1;visibility:visible;transition:opacity .55s ease,visibility .55s ease}
+#rdSplash.rd-splash-hide{opacity:0;visibility:hidden;pointer-events:none}
+.rd-splash-main{display:flex;flex-direction:column;align-items:center;text-align:center;margin:auto}
+.rd-splash-app-logo{width:176px;height:176px;object-fit:contain;object-position:center;margin-bottom:16px;display:block;filter:drop-shadow(0 8px 14px rgba(35,75,57,.10))}
+.rd-splash-main h1{font-size:29px;letter-spacing:.2px;margin:0;color:#315642;font-weight:700}
+.rd-splash-main p{font-size:13px;color:#718477;margin:7px 0 25px}
+.rd-splash-main small{font-size:11px;color:#849486;margin-top:11px}
+.rd-loading{display:flex;gap:6px;align-items:center}
+.rd-loading span{width:7px;height:7px;border-radius:50%;background:#62866c;animation:rdPulse .9s infinite ease-in-out}
+.rd-loading span:nth-child(2){animation-delay:.15s}.rd-loading span:nth-child(3){animation-delay:.3s}
+@keyframes rdPulse{0%,80%,100%{opacity:.3;transform:scale(.75)}40%{opacity:1;transform:scale(1.15)}}
+.rd-splash-footer{display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:auto;padding-bottom:12px}
+.rd-splash-footer img{width:104px;height:70px;object-fit:contain;object-position:center;margin-bottom:2px;display:block}
+.rd-splash-footer span{font-size:9px;letter-spacing:2px;color:#849486}
+.rd-splash-footer strong{font-size:13px;letter-spacing:2.5px;color:#315642}
+@media(min-width:600px){#rdSplash{max-width:520px;left:50%;transform:translateX(-50%);width:100%}}
+
+</style>
+</head>
+<body>
+<!-- SPLASH SCREEN RUANGDANA -->
+<div id="rdSplash" aria-label="Memuat RuangDana">
+  <div class="rd-splash-main">
+    <img class="rd-splash-app-logo" src="assets/ruangdana-logo.png" alt="Logo RuangDana">
+    <h1>RuangDana</h1>
+    <p>Atur Hari Ini, Wujudkan Impian</p>
+    <div class="rd-loading" aria-label="Memuat"><span></span><span></span><span></span></div>
+    <small>Memuat aplikasi...</small>
+  </div>
+  <div class="rd-splash-footer">
+    <img src="assets/qosmix-logo.png" alt="Logo Qosmix">
+    <span>DEVELOPED BY</span>
+    <strong>QOSMIX</strong>
+  </div>
+</div>
+<div class="app">
+<header><div class="brand"><div class="logo">🌿</div><div><h1>RuangDana</h1><small>Keuangan & Tabungan Nikah</small></div></div><button class="avatar" id="accountShortcut" aria-label="Menu akun" style="border:0;font-size:19px">♡</button></header>
+
+<main>
+<section class="page active" id="dashboard">
+ <h2>Dashboard</h2><p class="sub">Pantau keuangan dan perjalanan menuju hari bahagia.</p>
+ <div class="card balance">
+  <div class="balance-top"><span class="eyebrow">Total saldo tersedia</span><button class="icon-btn" id="toggleBalance" aria-label="Tampilkan atau sembunyikan saldo">◉</button></div>
+  <div class="balance-amount" id="totalBalance">Rp 0</div><div class="tiny">Saldo awal + pemasukan - pengeluaran - setoran tabungan</div>
+  <div class="stats"><div class="stat"><span class="eyebrow">↗ Pemasukan bulan ini</span><strong class="positive" id="monthIncome">Rp 0</strong></div><div class="stat"><span class="eyebrow">↘ Pengeluaran bulan ini</span><strong class="negative" id="monthExpense">Rp 0</strong></div></div>
+ </div>
+ <div class="section-head"><h3>Ringkasan keuangan</h3><span class="tiny" id="currentMonth"></span></div>
+ <div class="grid2"><div class="mini"><div class="ico">🛍️</div><span class="tiny">Pengeluaran harian</span><strong id="dailyExpense">Rp 0</strong></div><div class="mini"><div class="ico">💍</div><span class="tiny">Biaya persiapan nikah</span><strong id="weddingExpense">Rp 0</strong></div></div>
+ <div class="section-head"><h3>Wedding Fund</h3><span class="pill">Target utama</span></div>
+ <div class="card"><div class="tiny">Dana tabungan terkumpul</div><div class="balance-amount" style="font-size:25px" id="savedAmount">Rp 0</div><div class="progress"><span id="goalProgress"></span></div><div class="row"><b class="positive" id="goalPercent">0%</b><span class="tiny" id="goalRemaining">Sisa Rp 0</span></div><button class="btn secondary full" data-go="goals">Lihat target tabungan →</button></div>
+ <div class="section-head"><h3>Transaksi terbaru</h3><button class="btn ghost" data-go="transactions">Lihat semua</button></div>
+ <div class="card transactions" id="recentTransactions"></div>
+</section>
+
+<section class="page" id="plan">
+ <h2>Monthly Plan</h2><p class="sub">Atur anggaran agar kebutuhan harian dan persiapan nikah tetap seimbang.</p>
+ <div class="card balance"><div class="row"><div class="eyebrow">Target pemasukan bulanan</div><button class="btn secondary" id="editIncomeTarget" type="button">Atur target</button></div><div class="balance-amount" id="planIncome">Rp 0</div><div class="row"><span class="tiny">Total anggaran pengeluaran</span><b id="planBudget">Rp 0</b></div><div class="progress"><span id="planProgress"></span></div><span class="tiny" id="planUsage">Terpakai Rp 0</span></div>
+ <div class="section-head"><h3>Anggaran kategori</h3><button class="btn ghost" id="editBudgets">Atur anggaran</button></div>
+ <div class="card" id="budgetList"></div>
+ <div class="card"><h3>Tips keuangan 🌱</h3><p class="hint">Jika pengeluaran sehari-hari lebih rendah dari anggaran, alihkan kelebihannya ke tabungan nikah atau dana darurat. Jangan menghitung setoran tabungan sebagai pengeluaran konsumtif.</p></div>
+</section>
+
+<section class="page" id="goals">
+ <h2>My Goals</h2><p class="sub">Sedikit demi sedikit, semakin dekat dengan hari bahagia.</p>
+ <div class="section-head"><h3>Daftar goals</h3><button class="btn" id="newGoalBtn">+ Goal baru</button></div>
+ <div class="card"><label for="goalSelector">Pilih target yang ingin dipantau</label><select id="goalSelector"></select><p class="hint">Setelah satu target tercapai, kamu bisa memilih atau membuat target baru tanpa menghapus riwayat sebelumnya.</p></div>
+ <div class="card balance"><div class="row"><span class="eyebrow" id="selectedGoalLabel">♡ PRIMARY GOAL</span><span id="selectedGoalIcon">💍</span></div><h3 id="selectedGoalName" style="font-size:20px;margin:12px 0">Tabungan Pernikahan</h3><div class="tiny">Target dana pernikahan</div><div class="balance-amount" id="goalTargetText">Rp 50.000.000</div><div class="tiny">Dana terkumpul</div><div class="balance-amount" style="font-size:25px" id="goalSavedText">Rp 0</div><div class="progress"><span id="goalProgress2"></span></div><div class="row"><b class="positive" id="goalPercent2">0%</b><span class="tiny" id="goalRemaining2">Sisa Rp 0</span></div></div>
+ <div class="card"><div class="row"><h3>Ubah target tabungan</h3><span class="pill">Fleksibel</span></div><label for="goalInput">Target total (Rp)</label><div class="goal-edit"><input type="number" id="goalInput" min="1" step="100000" placeholder="50000000"><button class="btn" id="saveGoal">Simpan</button></div><p class="hint">Target dapat disesuaikan kapan saja.</p></div>
+ <div class="card"><h3>Ringkasan target terpilih</h3><div class="budget-item"><div class="budget-line"><span>Total setoran</span><b id="totalDeposits">Rp 0</b></div></div><div class="budget-item"><div class="budget-line"><span>Total penggunaan dana</span><b id="totalWeddingCosts">Rp 0</b></div></div><div class="budget-item"><div class="budget-line"><span>Sisa dana target</span><b class="positive" id="fundNet">Rp 0</b></div></div></div>
+ <div class="section-head"><h3>Aktivitas target terpilih</h3><button class="btn" id="addWedding">+ Catat</button></div>
+ <div class="card transactions" id="weddingTransactions"></div>
+</section>
+
+<section class="page" id="transactions">
+ <h2>Transactions</h2><p class="sub">Semua uang masuk dan keluar tercatat di satu tempat.</p>
+ <div class="grid2"><div class="mini"><span class="tiny">Pemasukan bulan ini</span><strong class="positive" id="txIncome">Rp 0</strong></div><div class="mini"><span class="tiny">Pengeluaran bulan ini</span><strong class="negative" id="txExpense">Rp 0</strong></div></div>
+ <div class="section-head"><h3>Riwayat transaksi</h3><button class="btn" id="addTransaction">+ Tambah</button></div>
+ <select id="txFilter" aria-label="Filter transaksi"><option value="all">Semua transaksi</option><option value="income">Pemasukan</option><option value="daily">Pengeluaran harian</option><option value="goalDeposit">Setoran goal</option><option value="goalExpense">Penggunaan dana goal</option></select>
+ <div class="card transactions" id="allTransactions" style="margin-top:12px"></div>
+</section>
+
+<section class="page" id="account">
+ <h2>Akun</h2><p class="sub">Hubungkan akun Google agar data dapat diakses dari perangkat lain.</p>
+ <div class="card account-card"><div class="account-avatar" id="accountAvatar">♡</div><div style="min-width:0;flex:1"><h3 id="accountName">Belum masuk</h3><div class="account-email" id="accountEmail">Data tersimpan di perangkat ini</div></div></div>
+ <div class="card"><div class="row"><h3>Status penyimpanan</h3><span class="pill" id="accountBadge">Lokal</span></div>
+  <div class="sync-status" style="margin-top:12px"><span class="sync-dot" id="syncDot"></span><span id="syncText">Belum terhubung ke Google</span></div>
+  <button class="btn google-btn full" id="googleSignIn"><span class="google-mark">G</span> Masuk dengan Google</button>
+  <button class="btn secondary full" id="googleSignOut" style="display:none">Keluar dari akun</button></div>
+ <div class="card"><h3>Tentang penyimpanan data</h3><p class="hint" style="margin-top:9px">Sebelum masuk, data tersimpan di browser perangkat ini. Setelah login Google dan Firebase disiapkan, data akan disinkronkan ke cloud dan dapat dibuka dari perangkat lain.</p><p class="hint">Pastikan aturan keamanan Firestore membatasi akses data hanya untuk pemilik akun.</p></div>
+ <div class="card"><h3>Sinkronisasi cloud</h3><p class="hint" style="margin-top:9px">Setelah masuk dengan Google, data RuangDana akan disimpan ke Cloud Firestore. Gunakan akun Google yang sama untuk membuka data di perangkat lain. Pastikan perangkat terhubung ke internet saat sinkronisasi.</p></div>
+</section>
+
+</main>
+</div>
+
+<nav class="tabs">
+ <button class="tab active" data-tab="dashboard"><span>⌂</span>Dashboard</button>
+ <button class="tab" data-tab="transactions"><span>↕</span>Transaksi</button>
+ <button class="tab" data-tab="plan"><span>▦</span>Plan</button>
+ <button class="tab" data-tab="goals"><span>◎</span>Goals</button>
+ <button class="tab" data-tab="account"><span>♡</span>Akun</button>
+</nav>
+
+<div class="modal-backdrop" id="modal">
+ <div class="modal">
+  <div class="row"><h3 id="modalTitle">Tambah transaksi</h3><button class="icon-btn" id="closeModal">✕</button></div>
+  <form id="transactionForm">
+   <label for="type">Jenis transaksi</label><select id="type"><option value="income">Pemasukan</option><option value="daily">Pengeluaran sehari-hari</option><option value="goalDeposit">Setoran ke goal</option><option value="goalExpense">Penggunaan dana goal</option></select>
+   <div id="goalTransactionWrap"><label for="transactionGoal">Pilih goal</label><select id="transactionGoal"></select></div>
+   <label for="name">Nama transaksi</label><input id="name" required maxlength="60" placeholder="Contoh: Gaji bulanan">
+   <label for="amount">Nominal (Rp)</label><input id="amount" required type="number" min="1" step="1" placeholder="Contoh: 150000">
+   <label for="category">Kategori / catatan</label><input id="category" maxlength="40" placeholder="Contoh: Makan, catering, gaji">
+   <label for="date">Tanggal</label><input id="date" type="date" required>
+   <div class="modal-actions"><button type="button" class="btn secondary" id="cancelModal">Batal</button><button class="btn" type="submit">Simpan transaksi</button></div>
+  </form>
+  <p class="hint">Setoran goal menambah dana target yang dipilih. Penggunaan dana goal mengurangi dana target tersebut. Keduanya dicatat terpisah dari pengeluaran sehari-hari.</p>
+ </div>
+</div>
+<div class="modal-backdrop" id="incomeTargetModal">
+ <div class="modal">
+  <div class="row"><h3>Atur target pemasukan</h3><button class="icon-btn" id="closeIncomeTargetModal" type="button">✕</button></div>
+  <p class="hint">Tentukan target pemasukan yang ingin kamu capai setiap bulan. Isi 0 jika belum ingin menetapkan target.</p>
+  <form id="incomeTargetForm">
+   <label for="incomeTargetInput">Target pemasukan bulanan (Rp)</label><input id="incomeTargetInput" type="number" min="0" step="10000" required placeholder="Contoh: 5000000">
+   <div class="modal-actions"><button type="button" class="btn secondary" id="cancelIncomeTarget">Batal</button><button class="btn" type="submit">Simpan target</button></div>
+  </form>
+ </div>
+</div>
+<div class="modal-backdrop" id="budgetModal">
+ <div class="modal">
+  <div class="row"><h3>Kelola item anggaran</h3><button class="icon-btn" id="closeBudgetModal" type="button">✕</button></div>
+  <p class="hint">Ganti nama kategori, nominal, jenis anggaran, tambahkan item, atau hapus item.</p>
+  <form id="budgetForm"><div id="budgetFields"></div><button class="btn secondary full" type="button" id="addBudgetItem">＋ Tambah item kategori</button><div class="modal-actions"><button type="button" class="btn secondary" id="cancelBudget">Batal</button><button class="btn" type="submit">Simpan perubahan</button></div></form>
+ </div>
+</div>
+<div class="modal-backdrop" id="goalModal">
+ <div class="modal">
+  <div class="row"><h3>Buat goal baru</h3><button class="icon-btn" id="closeGoalModal">✕</button></div>
+  <form id="goalForm">
+   <label for="newGoalName">Nama target</label><input id="newGoalName" required maxlength="45" placeholder="Contoh: Dana darurat, beli motor">
+   <label for="newGoalTarget">Target dana (Rp)</label><input id="newGoalTarget" type="number" min="1" required placeholder="Contoh: 10000000">
+   <label for="newGoalIcon">Ikon</label><select id="newGoalIcon"><option>🎯</option><option>💍</option><option>🏡</option><option>🚗</option><option>🛵</option><option>✈️</option><option>🎓</option><option>🌱</option></select>
+   <div class="modal-actions"><button type="button" class="btn secondary" id="cancelGoal">Batal</button><button class="btn" type="submit">Buat goal</button></div>
+  </form>
+ </div>
+</div>
+<div class="toast" id="toast"></div>
+
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+<script>
+// Konfigurasi aplikasi Web RuangDana dari Firebase Console.
+const firebaseConfig = {
+  apiKey: "AIzaSyBEtY8P1axrmaE40VdN8nLIK3XgwTDWyHs",
+  authDomain: "ruangdana-3ad3b.firebaseapp.com",
+  projectId: "ruangdana-3ad3b",
+  storageBucket: "ruangdana-3ad3b.firebasestorage.app",
+  messagingSenderId: "293382041281",
+  appId: "1:293382041281:web:450bef9848788b45abae40"
+};
+
+let rdAuth = null, rdDb = null, rdUser = null, rdCloudReady = false, rdSyncTimer = null;
+let rdSyncBusy = false;
+try {
+  if (window.firebase && !firebase.apps.length) firebase.initializeApp(firebaseConfig);
+  if (window.firebase) { rdAuth = firebase.auth(); rdDb = firebase.firestore(); }
+} catch (err) { console.error('Firebase init:', err); }
+
+(() => {
+ const KEY='ruangDana_v2'; // Riwayat baru dimulai kosong
+ const today=new Date();
+ const dateISO=d=>{const x=new Date(d.getTime()-d.getTimezoneOffset()*60000);return x.toISOString().slice(0,10)};
+ const initial={
+  balance:0,incomeTarget:0,goal:50000000,budgets:[
+   {name:'Makan & kebutuhan harian',amount:800000,kind:'daily'},
+   {name:'Transportasi & bensin',amount:400000,kind:'daily'},
+   {name:'Kebutuhan pribadi',amount:400000,kind:'daily'},
+   {name:'Tabungan nikah',amount:1500000,kind:'deposit'},
+   {name:'Dana darurat',amount:500000,kind:'other'}
+  ],
+  goals:[{id:'wedding',name:'Tabungan Pernikahan',target:50000000,icon:'💍'}],
+  selectedGoalId:'wedding',
+  transactions:[]
+ };
+ let data;
+ try{data=JSON.parse(localStorage.getItem(KEY))||initial}catch(e){data=initial}
+ // Saldo tabungan nikah dihitung dari seluruh setoran dikurangi biaya nikah.
+ const money=n=>'Rp '+Math.round(n||0).toLocaleString('id-ID');
+ const sum=(arr,fn)=>arr.filter(fn).reduce((s,t)=>s+Number(t.amount),0);
+ const monthKey=d=>String(d).slice(0,7);
+ const thisMonth=monthKey(dateISO(today));
+ const monthTx=()=>data.transactions.filter(t=>monthKey(t.date)===thisMonth);
+ if(typeof data.incomeTarget!=='number')data.incomeTarget=0;
+ if(!Array.isArray(data.goals))data.goals=[{id:'wedding',name:'Tabungan Pernikahan',target:data.goal||50000000,icon:'💍'}];
+ data.transactions=data.transactions.map(t=>{if(t.type==='deposit')return {...t,type:'goalDeposit',goalId:t.goalId||'wedding'};if(t.type==='wedding')return {...t,type:'goalExpense',goalId:t.goalId||'wedding'};return t});
+ if(!data.selectedGoalId)data.selectedGoalId=data.goals[0]?.id||'wedding';
+ const selectedGoal=()=>data.goals.find(g=>g.id===data.selectedGoalId)||data.goals[0];
+ const goalTx=(id)=>data.transactions.filter(t=>(t.type==='goalDeposit'||t.type==='goalExpense')&&t.goalId===id);
+ const deposits=(id='wedding')=>sum(data.transactions,t=>(t.type==='goalDeposit'&&t.goalId===id)||(t.type==='deposit'&&(!t.goalId?t.goalId===undefined||id==='wedding':t.goalId===id)));
+ const weddingCosts=(id='wedding')=>sum(data.transactions,t=>(t.type==='goalExpense'&&t.goalId===id)||(t.type==='wedding'&&(!t.goalId?t.goalId===undefined||id==='wedding':t.goalId===id)));
+ const fund=(id='wedding')=>deposits(id)-weddingCosts(id);
+ const expenses=()=>sum(monthTx(),t=>t.type==='daily'||t.type==='wedding');
+ const income=()=>sum(monthTx(),t=>t.type==='income');
+ const balance=()=>Number(data.balance||0)+sum(data.transactions,t=>t.type==='income')-sum(data.transactions,t=>t.type==='daily'||t.type==='deposit');
+ const el=id=>document.getElementById(id);
+ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const fmtDate=s=>new Date(s+'T00:00:00').toLocaleDateString('id-ID',{day:'2-digit',month:'short',year:'numeric'});
+ function save(){localStorage.setItem(KEY,JSON.stringify(data));render();scheduleCloudSave()}
+ function setSyncStatus(label,badge='Lokal',ok=false){
+  const txt=el('syncText'),bdg=el('accountBadge'),dot=el('syncDot');
+  if(txt)txt.textContent=label;if(bdg)bdg.textContent=badge;
+  if(dot){dot.style.background=ok?'#8fb696':'#d5a56d';dot.style.display='inline-block';dot.style.width='8px';dot.style.height='8px';dot.style.borderRadius='50%'}
+ }
+ function paintAccount(user){
+  const name=el('accountName'),email=el('accountEmail'),avatar=el('accountAvatar');
+  if(user){if(name)name.textContent=user.displayName||'Pengguna RuangDana';if(email)email.textContent=user.email||'Akun Google terhubung';if(avatar)avatar.textContent=(user.displayName||user.email||'G').trim().charAt(0).toUpperCase();el('googleSignIn').style.display='none';el('googleSignOut').style.display='block'}
+  else{if(name)name.textContent='Belum masuk';if(email)email.textContent='Data tersimpan di perangkat ini';if(avatar)avatar.textContent='♡';el('googleSignIn').style.display='flex';el('googleSignOut').style.display='none';setSyncStatus('Belum terhubung ke Google','Lokal',false)}
+ }
+ function cloudDoc(){return rdDb.collection('users').doc(rdUser.uid).collection('ruangdana').doc('main')}
+ function scheduleCloudSave(){
+  if(!rdUser||!rdCloudReady||!rdDb)return;
+  clearTimeout(rdSyncTimer);setSyncStatus('Menunggu sinkronisasi…','Tersambung',true);
+  rdSyncTimer=setTimeout(async()=>{
+   if(rdSyncBusy)return;rdSyncBusy=true;
+   try{await cloudDoc().set({data:JSON.parse(JSON.stringify(data)),updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});setSyncStatus('Tersimpan di cloud','Tersinkron',true)}
+   catch(err){console.error('Firestore save:',err);setSyncStatus('Gagal menyimpan: '+(err.code||err.message),'Periksa koneksi',false);toast('Gagal menyimpan ke cloud. Periksa koneksi dan Rules.')}
+   finally{rdSyncBusy=false}
+  },650);
+ }
+ async function loadCloudForUser(user){
+  rdCloudReady=false;rdUser=user;paintAccount(user);setSyncStatus('Mengambil data dari cloud…','Memuat',true);
+  try{
+   const snap=await cloudDoc().get();
+   if(snap.exists&&snap.data().data){
+    const cloudData=snap.data().data;
+    if(cloudData&&Array.isArray(cloudData.transactions)&&Array.isArray(cloudData.goals)&&Array.isArray(cloudData.budgets)){
+     data=cloudData;localStorage.setItem(KEY,JSON.stringify(data));render();
+    } else {throw new Error('Format data cloud tidak sesuai')}
+   } else {
+    // Dokumen pertama: pindahkan data lokal pengguna ke cloud.
+    await cloudDoc().set({data:JSON.parse(JSON.stringify(data)),updatedAt:firebase.firestore.FieldValue.serverTimestamp()});
+   }
+   rdCloudReady=true;setSyncStatus('Tersimpan di cloud','Tersinkron',true);toast('Data RuangDana berhasil terhubung ke akun Google');
+  }catch(err){console.error('Firestore load:',err);rdCloudReady=false;setSyncStatus('Belum tersinkron: '+(err.code||err.message),'Perlu diperiksa',false);toast('Login berhasil, tetapi data cloud belum dapat dibuka. Periksa Firestore Rules.')}
+ }
+ if(rdAuth){
+  rdAuth.onAuthStateChanged(user=>{if(user)loadCloudForUser(user);else{rdUser=null;rdCloudReady=false;paintAccount(null)}});
+ }
+ el('googleSignIn').addEventListener('click',async()=>{
+  if(!rdAuth){toast('Firebase belum berhasil dimuat. Periksa koneksi internet.');return}
+  try{const provider=new firebase.auth.GoogleAuthProvider();provider.setCustomParameters({prompt:'select_account'});await rdAuth.signInWithPopup(provider)}
+  catch(err){console.error('Google sign-in:',err);let msg=err.code||err.message;if(err.code==='auth/unauthorized-domain')msg='Domain aplikasi belum diizinkan di Firebase Authentication';if(err.code==='auth/popup-blocked')msg='Popup login diblokir browser';toast('Login Google gagal: '+msg)}
+ });
+ el('googleSignOut').addEventListener('click',async()=>{try{await rdAuth.signOut();toast('Berhasil keluar. Data lokal di perangkat ini tetap ada.')}catch(err){toast('Gagal keluar: '+(err.code||err.message))}});
+ el('accountShortcut').addEventListener('click',()=>showPage('account'));
+ function toast(msg){const t=el('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
+ function txIcon(type){return ({income:'↗',daily:'🛍️',deposit:'🐷',wedding:'💍',goalDeposit:'🎯',goalExpense:'↘'})[type]||'•'}
+ function txLabel(type){return ({income:'Pemasukan',daily:'Sehari-hari',deposit:'Setoran goal',wedding:'Penggunaan dana goal',goalDeposit:'Setoran goal',goalExpense:'Penggunaan dana goal'})[type]}
+ function txHTML(t){const plus=t.type==='income';const deposit=t.type==='deposit'||t.type==='goalDeposit';const sign=plus||deposit?'+':'−';const cls=plus||deposit?'positive':'negative';const g=data.goals.find(x=>x.id===t.goalId);return `<div class="transaction"><div class="tx-icon">${txIcon(t.type)}</div><div class="tx-info"><b>${esc(t.name)}</b><small>${esc(t.category||txLabel(t.type))}${g?' · '+esc(g.name):''} · ${fmtDate(t.date)}</small></div><div class="tx-amount ${cls}">${sign}${money(t.amount)}</div></div>`}
+ function render(){
+  const m=monthTx(),mIncome=sum(m,t=>t.type==='income'),mExpense=sum(m,t=>t.type==='daily'||t.type==='wedding'),daily=sum(m,t=>t.type==='daily'),wCost=sum(m,t=>t.type==='wedding');
+  const weddingGoal=data.goals.find(g=>g.id==='wedding')||data.goals[0];const weddingTarget=weddingGoal?.target||0;const weddingFund=fund(weddingGoal?.id);const pct=weddingTarget>0?Math.min(100,Math.max(0,weddingFund/weddingTarget*100)):0,remaining=Math.max(0,weddingTarget-weddingFund);
+  el('currentMonth').textContent=today.toLocaleDateString('id-ID',{month:'long',year:'numeric'});
+  el('totalBalance').textContent=money(balance());el('monthIncome').textContent=money(mIncome);el('monthExpense').textContent=money(mExpense);
+  el('dailyExpense').textContent=money(daily);el('weddingExpense').textContent=money(wCost);
+  el('savedAmount').textContent=money(weddingFund);el('goalProgress').style.width=pct+'%';el('goalPercent').textContent=pct.toFixed(1)+'%';el('goalRemaining').textContent='Sisa '+money(remaining);
+  el('recentTransactions').innerHTML=data.transactions.length?data.transactions.slice().sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id).slice(0,4).map(txHTML).join(''):'<div class="empty">Belum ada transaksi.</div>';
+  const totalBudget=data.budgets.reduce((s,b)=>s+Number(b.amount),0),used=daily;
+  el('planIncome').textContent=money(data.incomeTarget||0);el('planBudget').textContent=money(totalBudget);el('planProgress').style.width=Math.min(100,totalBudget?used/totalBudget*100:0)+'%';el('planUsage').textContent='Pengeluaran harian terpakai '+money(used);
+  el('budgetList').innerHTML=data.budgets.map(b=>{const spent=b.kind==='daily'?sum(m,t=>t.type==='daily'):b.kind==='deposit'?sum(m,t=>t.type==='deposit'):0;const p=b.amount?Math.min(100,spent/b.amount*100):0;return `<div class="budget-item"><div class="budget-line"><span>${esc(b.name)}</span><b>${money(b.amount)}</b></div><div class="budget-progress"><span style="width:${p}%"></span></div><div class="tiny" style="margin-top:5px">${b.kind==='deposit'?'Setoran bulan ini ': 'Terpakai '}${money(spent)}</div></div>`}).join('');
+  const g=selectedGoal();const gid=g?.id;const gd=g?.target||0;const gf=fund(gid);const gp=gd>0?Math.min(100,Math.max(0,gf/gd*100)):0;
+  el('goalTargetText').textContent=money(gd);el('goalSavedText').textContent=money(gf);el('goalProgress2').style.width=gp+'%';el('goalPercent2').textContent=gp.toFixed(1)+'%';el('goalRemaining2').textContent='Sisa '+money(Math.max(0,gd-gf));el('goalInput').value=gd;
+  el('selectedGoalName').textContent=g?.name||'Goal';el('selectedGoalIcon').textContent=g?.icon||'🎯';el('selectedGoalLabel').textContent=(gf>=gd&&gd>0?'✓ GOAL TERCAPAI':'♡ TARGET AKTIF');
+  el('totalDeposits').textContent=money(deposits(gid));el('totalWeddingCosts').textContent=money(weddingCosts(gid));el('fundNet').textContent=money(gf);
+  const goalTransactions=data.transactions.filter(t=>(t.type==='goalDeposit'||t.type==='goalExpense')&&t.goalId===gid).sort((a,b)=>b.date.localeCompare(a.date));el('weddingTransactions').innerHTML=goalTransactions.length?goalTransactions.map(txHTML).join(''):'<div class="empty">Belum ada aktivitas untuk goal ini. Tambahkan setoran pertamamu.</div>';
+  const selector=el('goalSelector');const old=selector.value;selector.innerHTML=data.goals.map(x=>`<option value="${esc(x.id)}">${esc(x.icon||'🎯')} ${esc(x.name)}${fund(x.id)>=x.target?' · Tercapai':''}</option>`).join('');selector.value=data.goals.some(x=>x.id===old)?old:data.selectedGoalId;data.selectedGoalId=selector.value;populateGoalSelect();
+  el('txIncome').textContent=money(mIncome);el('txExpense').textContent=money(mExpense);renderFiltered();
+ }
+ function renderFiltered(){const f=el('txFilter').value;const arr=data.transactions.filter(t=>f==='all'||t.type===f).sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id);el('allTransactions').innerHTML=arr.length?arr.map(txHTML).join(''):'<div class="empty">Tidak ada transaksi untuk filter ini.</div>'}
+ function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));window.scrollTo({top:0,behavior:'smooth'})}
+ document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.tab)));
+ document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.go)));
+ const modal=el('modal');
+ function openModal(type){modal.classList.add('show');el('type').value=type||'daily';populateGoalSelect();el('goalTransactionWrap').style.display=['goalDeposit','goalExpense'].includes(el('type').value)?'block':'none';el('name').value='';el('amount').value='';el('category').value='';el('date').value=dateISO(new Date());el('category').placeholder='Contoh: '+txLabel(el('type').value);el('name').focus()}
+ function closeModal(){modal.classList.remove('show')}
+ el('addTransaction').onclick=()=>openModal('daily');el('addWedding').onclick=()=>openModal('goalDeposit');
+ el('closeModal').onclick=closeModal;el('cancelModal').onclick=closeModal;modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
+ el('type').addEventListener('change',()=>{el('category').placeholder='Contoh: '+txLabel(el('type').value);el('goalTransactionWrap').style.display=['goalDeposit','goalExpense'].includes(el('type').value)?'block':'none'});
+ el('transactionForm').addEventListener('submit',e=>{e.preventDefault();const type=el('type').value,amount=Number(el('amount').value);if(!amount||amount<1)return;const item={id:Date.now(),type,name:el('name').value.trim(),amount,category:el('category').value.trim()||txLabel(type),date:el('date').value};if(type==='goalDeposit'||type==='goalExpense')item.goalId=el('transactionGoal').value;data.transactions.push(item);save();closeModal();showPage('transactions');toast('Transaksi berhasil disimpan')});
+ el('saveGoal').onclick=()=>{const v=Number(el('goalInput').value);if(!Number.isFinite(v)||v<1){toast('Masukkan target yang benar');return}const g=selectedGoal();if(!g){toast('Pilih target tabungan terlebih dahulu');return}g.target=v;data.goal=v;save();toast('Target tabungan berhasil diperbarui')};
+ el('txFilter').addEventListener('change',renderFiltered);
+ function openIncomeTargetEditor(){el('incomeTargetInput').value=Number(data.incomeTarget||0);el('incomeTargetModal').classList.add('show')}
+ function closeIncomeTargetEditor(){el('incomeTargetModal').classList.remove('show')}
+ el('editIncomeTarget').onclick=openIncomeTargetEditor;el('closeIncomeTargetModal').onclick=closeIncomeTargetEditor;el('cancelIncomeTarget').onclick=closeIncomeTargetEditor;el('incomeTargetModal').addEventListener('click',e=>{if(e.target===el('incomeTargetModal'))closeIncomeTargetEditor()});
+ el('incomeTargetForm').addEventListener('submit',e=>{e.preventDefault();const value=Number(el('incomeTargetInput').value);if(!Number.isFinite(value)||value<0){toast('Masukkan nominal yang benar');return}data.incomeTarget=value;save();closeIncomeTargetEditor();toast('Target pemasukan berhasil disimpan')});
+ el('toggleBalance').onclick=()=>{const node=el('totalBalance');node.dataset.hidden=node.dataset.hidden!=='1'?'1':'0';node.textContent=node.dataset.hidden==='1'?'••••••••':money(balance())};
+ let budgetDraft=[];
+ function budgetEditorRow(b,i){return `<div class="budget-edit-row"><div class="budget-edit-head"><b>Item anggaran ${i+1}</b><button class="budget-remove" type="button" data-remove-budget="${i}">Hapus</button></div><div class="budget-edit-grid"><div class="wide"><label for="budget-name-${i}">Nama kategori</label><input id="budget-name-${i}" maxlength="45" value="${esc(b.name)}" required placeholder="Nama kategori"></div><div><label for="budget-amount-${i}">Anggaran (Rp)</label><input id="budget-amount-${i}" type="number" min="0" step="10000" value="${Number(b.amount)||0}" required></div><div><label for="budget-kind-${i}">Jenis</label><select id="budget-kind-${i}"><option value="daily" ${b.kind==='daily'?'selected':''}>Pengeluaran harian</option><option value="deposit" ${b.kind==='deposit'?'selected':''}>Setoran tabungan</option><option value="other" ${b.kind==='other'?'selected':''}>Lainnya</option></select></div></div></div>`}
+ function openBudgetEditor(){budgetDraft=data.budgets.map(b=>({...b}));renderBudgetEditor();el('budgetModal').classList.add('show')}
+ function renderBudgetEditor(){el('budgetFields').innerHTML=budgetDraft.map((b,i)=>budgetEditorRow(b,i)).join('')||'<div class="empty">Belum ada item anggaran. Tambahkan item baru.</div>'}
+ function closeBudgetEditor(){el('budgetModal').classList.remove('show')}
+ el('editBudgets').onclick=openBudgetEditor;el('closeBudgetModal').onclick=closeBudgetEditor;el('cancelBudget').onclick=closeBudgetEditor;el('budgetModal').addEventListener('click',e=>{if(e.target===el('budgetModal'))closeBudgetEditor()});
+ el('addBudgetItem').onclick=()=>{budgetDraft.push({name:'Kategori baru',amount:0,kind:'daily'});renderBudgetEditor();const last=budgetDraft.length-1;el('budget-name-'+last).focus();el('budget-name-'+last).select()};
+ el('budgetFields').addEventListener('click',e=>{const btn=e.target.closest('[data-remove-budget]');if(!btn)return;const i=Number(btn.dataset.removeBudget);if(!Number.isInteger(i)||!budgetDraft[i])return;if(!confirm('Hapus item anggaran ini?'))return;budgetDraft.splice(i,1);renderBudgetEditor()});
+ el('budgetForm').addEventListener('submit',e=>{e.preventDefault();const updated=[];for(let i=0;i<budgetDraft.length;i++){const name=el('budget-name-'+i)?.value.trim(),amount=Number(el('budget-amount-'+i)?.value),kind=el('budget-kind-'+i)?.value;if(!name||!Number.isFinite(amount)||amount<0){toast('Periksa nama kategori dan nominal anggaran');return}updated.push({name,amount,kind})}data.budgets=updated;save();closeBudgetEditor();toast('Item anggaran berhasil diperbarui')});
+ function populateGoalSelect(){const select=el('transactionGoal');if(!select)return;const old=select.value;select.innerHTML=data.goals.map(g=>`<option value="${esc(g.id)}">${esc(g.icon||'🎯')} ${esc(g.name)}</option>`).join('');select.value=data.goals.some(g=>g.id===old)?old:(data.selectedGoalId||data.goals[0]?.id||'')}
+ el('goalSelector').addEventListener('change',()=>{data.selectedGoalId=el('goalSelector').value;save()});
+ function openGoalModal(){el('goalModal').classList.add('show');el('newGoalName').value='';el('newGoalTarget').value='';el('newGoalName').focus()}
+ function closeGoalModal(){el('goalModal').classList.remove('show')}
+ el('newGoalBtn').onclick=openGoalModal;el('closeGoalModal').onclick=closeGoalModal;el('cancelGoal').onclick=closeGoalModal;el('goalModal').addEventListener('click',e=>{if(e.target===el('goalModal'))closeGoalModal()});
+ el('goalForm').addEventListener('submit',e=>{e.preventDefault();const name=el('newGoalName').value.trim(),target=Number(el('newGoalTarget').value);if(!name||target<1)return;const id='goal-'+Date.now();data.goals.push({id,name,target,icon:el('newGoalIcon').value});data.selectedGoalId=id;save();closeGoalModal();showPage('goals');toast('Goal baru berhasil dibuat')});
+ render();
+})();
+</script>
+
+<script>
+/* Tutup loading screen setelah halaman selesai dimuat. */
+(function(){
+  function hideRuangDanaSplash(){
+    var splash=document.getElementById('rdSplash');
+    if(!splash || splash.dataset.closed) return;
+    splash.dataset.closed='1';
+    setTimeout(function(){
+      splash.classList.add('rd-splash-hide');
+      setTimeout(function(){ if(splash.parentNode) splash.parentNode.removeChild(splash); },600);
+    },1100);
+  }
+  if(document.readyState==='complete'){
+    hideRuangDanaSplash();
+  }else{
+    window.addEventListener('load',hideRuangDanaSplash,{once:true});
+  }
+  /* Fallback agar splash tidak menutupi aplikasi jika event load tertunda. */
+  setTimeout(hideRuangDanaSplash,8000);
+})();
+</script>
+
+</body>
+</html>
