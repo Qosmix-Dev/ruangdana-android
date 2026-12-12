@@ -23,13 +23,5 @@
       "purpose": "any"
     }
   ],
-  "screenshots": [
-    {
-      "src": "/ruangdana-android/assets/ruangdana-screenshot.png",
-      "sizes": "720x1280",
-      "type": "image/png",
-      "form_factor": "wide",
-      "label": "Dashboard RuangDana"
-    }
-  ]
-}
+  "screenshots": []
+ }
